@@ -1,0 +1,56 @@
+---
+import { testimonials } from '../data/testimonials';
+---
+
+<section aria-labelledby="testimonials">
+  <h2 id="testimonials" class="section-title">Testimonials</h2>
+  <div class="grid">
+    {
+      testimonials.map(({ name, role, quote }) => (
+        <figure>
+          <blockquote>“{quote}”</blockquote>
+          <figcaption>
+            <strong>{name}</strong>
+            {role}
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  figure {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 0;
+    padding: 30px;
+    border-radius: 4px;
+    background: #fff;
+    box-shadow: var(--card-shadow);
+  }
+  blockquote {
+    margin: 0;
+    line-height: 1.7;
+  }
+  figcaption {
+    font-size: 0.9rem;
+  }
+  strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--blue-strong);
+  }
+  @media (max-width: 1023px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

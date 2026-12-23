@@ -1,0 +1,99 @@
+---
+import { site } from '../data/site';
+const list = (items: string[]) => `[${items.map((i) => `"${i}"`).join(', ')}]`;
+---
+
+<section class="terminal" aria-label="About me">
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <dl>
+    <dt>George.location</dt>
+    <dd>"{site.location}"</dd>
+    <dt>George.currentRole</dt>
+    <dd>"{site.role}"</dd>
+    <dt>George.contact</dt>
+    <dd>
+      ["<a href={`mailto:${site.email}`}>{site.email}</a>", "<a href={site.linkedin}>LinkedIn</a>",
+      "<a href={site.github}>GitHub</a>"]
+    </dd>
+    <dt>George.resume</dt>
+    <dd>"<a href={site.cv} target="_blank">George-Marriott-CV.pdf</a>"</dd>
+    <dt>George.skills</dt>
+    <dd>{list(site.skills)}</dd>
+    <dt>George.education</dt>
+    <dd>"{site.education}"</dd>
+    <dt>George.interests</dt>
+    <dd>{list(site.interests)}</dd>
+  </dl>
+  <div class="prompt" aria-hidden="true">&gt;&nbsp;<span class="caret">&nbsp;</span></div>
+</section>
+
+<style>
+  .terminal {
+    border-radius: 10px 10px 4px 4px;
+    overflow: hidden;
+    background: #34536b;
+    box-shadow:
+      0 50px 100px rgb(50 50 93 / 0.15),
+      0 15px 35px rgb(50 50 93 / 0.2),
+      0 5px 15px rgb(0 0 0 / 0.12);
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 28px;
+    padding-left: 10px;
+    background: #e4e3e5;
+  }
+  .bar i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #f96256;
+  }
+  .bar i:nth-child(2) {
+    background: #fdbc3d;
+  }
+  .bar i:nth-child(3) {
+    background: #33c948;
+  }
+  dl {
+    margin: 0;
+    padding: 35px 35px 0;
+  }
+  dt {
+    color: #f7f7f7;
+  }
+  dt::before {
+    content: '> ';
+  }
+  dd {
+    margin: 0 0 24px;
+    color: #f0dc95;
+    overflow-wrap: anywhere;
+  }
+  a {
+    color: #35feff;
+  }
+  .prompt {
+    padding: 0 35px 50px;
+    color: #f7f7f7;
+  }
+  .caret {
+    background-color: rgb(247 247 247 / 0.65);
+  }
+  @media (max-width: 767px) {
+    .terminal {
+      font-size: 0.85rem;
+    }
+    dl {
+      padding: 24px 20px 0;
+    }
+    .prompt {
+      padding: 0 20px 30px;
+    }
+  }
+</style>

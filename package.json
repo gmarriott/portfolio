@@ -1,38 +1,25 @@
 {
-  "name": "resume",
-  "version": "0.1.0",
-  "homepage": "https://gmarriott.github.io/portfolio",
+  "name": "portfolio",
+  "version": "2.0.0",
   "private": true,
-  "dependencies": {
-    "node-sass": "9.0.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-icons": "5.2.1",
-    "react-particles": "2.9.3",
-    "react-scripts": "5.0.1",
-    "tsparticles": "2.9.3",
-    "typescript": "^4.9.5"
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
   },
   "scripts": {
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build",
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "dev": "astro dev",
+    "start": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
   },
-  "eslintConfig": {
-    "extends": "react-app"
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "astro": "^7.5.3"
   },
-  "browserslist": [
-    ">0.2%",
-    "not dead",
-    "not ie <= 11",
-    "not op_mini all"
-  ],
   "devDependencies": {
-    "@types/react": "18.3.3",
-    "gh-pages": "6.1.1",
-    "sass": "1.77.8"
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
   }
 }

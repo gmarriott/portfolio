@@ -1,0 +1,139 @@
+:root {
+  --blue: #5bb8f0;
+  --blue-display: #3498db; /* large text only */
+  --blue-strong: #1f6fa5; /* darker shade so small text meets AA contrast */
+  --grey: #525f7f;
+  --green: #92eac0;
+  --sans: 'Inter Variable', 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono Variable', Consolas, monospace;
+  --card-shadow:
+    0 50px 100px rgb(50 50 93 / 0.05), 0 15px 35px rgb(50 50 93 / 0.1), 0 5px 15px rgb(0 0 0 / 0.1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  overflow-x: clip;
+  background: #f6f9fc;
+  color: var(--grey);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--blue-strong);
+  text-decoration: none;
+}
+
+a:hover {
+  opacity: 0.85;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.top-background {
+  position: absolute;
+  top: 0;
+  z-index: -1;
+  width: 100%;
+  height: 760px;
+  background: #fff;
+  transform: skewY(-12deg);
+  transform-origin: 0;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.section-title {
+  margin: 50px 0 80px;
+  padding-top: 50px;
+  font-size: 1.5rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 58px;
+  height: 8px;
+  margin: 30px auto 0;
+  background: var(--blue);
+}
+
+.underline-link {
+  position: relative;
+  color: #3f5f78;
+}
+
+.underline-link::after {
+  content: '';
+  position: absolute;
+  bottom: -16px;
+  left: 0;
+  width: 0;
+  height: 6px;
+  background: var(--blue);
+  transition: width 0.15s;
+}
+
+.underline-link:hover::after,
+.underline-link:focus-visible::after {
+  width: 100%;
+}
+
+.caret {
+  animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% {
+    background-color: transparent;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 0 20px;
+  }
+  .section-title {
+    margin-bottom: 40px;
+  }
+  .top-background {
+    height: 500px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

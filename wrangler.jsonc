@@ -1,0 +1,8 @@
+{
+  "name": "portfolio", // must match the project name in the Cloudflare dashboard
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
